@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Productivity Time Tracker",
+  "version": "1.0",
+  "description": "Track time spent on websites with productivity analytics",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "idle"
+  ],
+  "host_permissions": [
+    "http://*/",
+    "https://*/"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Productivity Tracker"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}

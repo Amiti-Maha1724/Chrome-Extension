@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Productivity Tracker</h1>
+    
+    <div class="stats">
+      <div class="stat-item">
+        <span class="label">Today's Productivity:</span>
+        <span id="productivityPercentage" class="value">0%</span>
+      </div>
+      
+      <div class="time-breakdown">
+        <div class="time-category productive">
+          <span class="category-label">Productive:</span>
+          <span id="productiveTime" class="time-value">0m</span>
+        </div>
+        <div class="time-category unproductive">
+          <span class="category-label">Unproductive:</span>
+          <span id="unproductiveTime" class="time-value">0m</span>
+        </div>
+        <div class="time-category neutral">
+          <span class="category-label">Neutral:</span>
+          <span id="neutralTime" class="time-value">0m</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="actions">
+      <button id="viewDashboard">View Dashboard</button>
+      <button id="resetToday">Reset Today</button>
+    </div>
+    
+    <div class="current-site">
+      <span id="currentSiteInfo">Currently on: <span id="currentSite">Unknown</span></span>
+      <span id="currentSiteCategory" class="category-tag">Unknown</span>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

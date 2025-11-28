@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Analytics Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Use CDNJS instead -->
+    <!-- Remove CDN and use local -->
+<script src="chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>📊 Productivity Analytics</h1>
+                <p>Track your browsing habits and improve productivity</p>
+            </div>
+            <div class="header-controls">
+                <select id="timeRange" class="time-select">
+                    <option value="7">Last 7 Days</option>
+                    <option value="30" selected>Last 30 Days</option>
+                    <option value="90">Last 90 Days</option>
+                </select>
+                <div class="header-actions">
+                    <button id="exportData" class="btn-secondary">📥 Export Data</button>
+                    <button id="resetAllData" class="btn-danger">🔄 Reset Data</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+            <div class="summary-card productive">
+                <div class="card-icon">🚀</div>
+                <div class="card-content">
+                    <h3>Productive Time</h3>
+                    <div class="time-display" id="productiveTotal">0h 0m</div>
+                    <div class="percentage" id="productivePercent">0%</div>
+                </div>
+                <div class="card-trend" id="productiveTrend">↗️</div>
+            </div>
+
+            <div class="summary-card unproductive">
+                <div class="card-icon">⚠️</div>
+                <div class="card-content">
+                    <h3>Unproductive Time</h3>
+                    <div class="time-display" id="unproductiveTotal">0h 0m</div>
+                    <div class="percentage" id="unproductivePercent">0%</div>
+                </div>
+                <div class="card-trend" id="unproductiveTrend">↘️</div>
+            </div>
+
+            <div class="summary-card neutral">
+                <div class="card-icon">🌐</div>
+                <div class="card-content">
+                    <h3>Neutral Time</h3>
+                    <div class="time-display" id="neutralTotal">0h 0m</div>
+                    <div class="percentage" id="neutralPercent">0%</div>
+                </div>
+                <div class="card-trend" id="neutralTrend">➡️</div>
+            </div>
+
+            <div class="summary-card overall">
+                <div class="card-icon">⭐</div>
+                <div class="card-content">
+                    <h3>Productivity Score</h3>
+                    <div class="score-display" id="productivityScore">0</div>
+                    <div class="score-label">Out of 100</div>
+                </div>
+                <div class="score-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>⏱️ Time Distribution</h3>
+                    <div class="chart-legend">
+                        <span class="legend-item productive">Productive</span>
+                        <span class="legend-item unproductive">Unproductive</span>
+                        <span class="legend-item neutral">Neutral</span>
+                    </div>
+                </div>
+                <canvas id="timeChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>📈 Daily Productivity Trend</h3>
+                    <div class="trend-info" id="trendInfo">Loading...</div>
+                </div>
+                <canvas id="productivityChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Site Analytics -->
+        <div class="analytics-grid">
+            <div class="analytics-card">
+                <div class="analytics-header">
+                    <h3>🌐 Top Websites</h3>
+                    <span class="analytics-subtitle">Most visited sites</span>
+                </div>
+                <div class="sites-list" id="sitesList">
+                    <!-- Sites will be populated here -->
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-header">
+                    <h3>📅 Daily Breakdown</h3>
+                    <span class="analytics-subtitle">Recent activity</span>
+                </div>
+                <div class="daily-breakdown" id="dailyBreakdown">
+                    <!-- Daily breakdown will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Productivity Tips -->
+        <div class="tips-section">
+            <h3>💡 Productivity Tips</h3>
+            <div class="tips-grid" id="productivityTips">
+                <div class="tip-card">
+                    <span class="tip-emoji">⏰</span>
+                    <p>Set specific time blocks for productive work</p>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-emoji">🚫</span>
+                    <p>Use website blockers during focus periods</p>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-emoji">📊</span>
+                    <p>Review your analytics weekly to spot trends</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
